@@ -17,3 +17,9 @@ data:
     {{- end }}
     general_settings:
       master_key: os.environ/LITELLM_MASTER_KEY
+    {{- if .Values.tracing.enabled }}
+    litellm_settings:
+      callbacks: ["sanvi_tracing.gateway_tracing"]
+  sanvi_tracing.py: |
+    {{- .Files.Get "files/sanvi_tracing.py" | nindent 4 }}
+    {{- end }}

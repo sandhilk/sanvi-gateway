@@ -33,11 +33,18 @@ spec:
           envFrom:
             - secretRef: { name: {{ .Values.secrets.name }} }
           env:
+            {{- if .Values.tracing.enabled }}
+            - name: OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
+              value: {{ required "tracing.endpoint must be the full OTLP/HTTP trace URL when tracing is enabled" .Values.tracing.endpoint | quote }}
+            {{- end }}
             - name: DATABASE_URL
               valueFrom:
                 secretKeyRef: { name: {{ include "sanvi.dbSecret" . }}, key: {{ include "sanvi.dbKey" . }} }
           volumeMounts:
             - { name: config, mountPath: /app/config.yaml, subPath: config.yaml }
+            {{- if .Values.tracing.enabled }}
+            - { name: config, mountPath: /app/sanvi_tracing.py, subPath: sanvi_tracing.py, readOnly: true }
+            {{- end }}
           resources: {{- toYaml .Values.gateway.resources | nindent 12 }}
           securityContext:
             allowPrivilegeEscalation: false
