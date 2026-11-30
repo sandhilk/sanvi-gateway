@@ -221,6 +221,22 @@ helm install sanvi ./charts/sanvi -n sanvi --create-namespace
 ```
 See [charts/sanvi/README.md](charts/sanvi/README.md) for secrets from Vault / AWS Secrets Manager, external Postgres (RDS) and HA options.
 
+### Gateway tracing
+
+To export inference spans to Tempo, Jaeger, or an OpenTelemetry Collector with an
+OTLP/HTTP receiver, add these settings to your Helm values:
+
+```yaml
+tracing:
+  enabled: true
+  endpoint: http://otel-collector.observability:4318/v1/traces
+```
+
+Tracing is disabled by default. Filter on service `sanvi-gateway` and span
+`sanvi.gateway.call` to see duration and success/error status. Spans include
+the model, team ID, input/output tokens and cost in USD when LiteLLM reports
+them. Prompts, completions, keys, headers and error messages are excluded.
+
 ## Tested
 | Test | Result |
 |---|---|

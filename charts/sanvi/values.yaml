@@ -10,6 +10,11 @@ gateway:
     type: ClusterIP
     port: 4000
 
+tracing:
+  enabled: false
+  # Full OTLP/HTTP trace endpoint, e.g. http://otel-collector:4318/v1/traces
+  endpoint: ""
+
 # Models teams can call through SanVi. "name" is what apps use; "model" is the provider model.
 models:
   - name: sanvi-smart
